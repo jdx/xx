@@ -229,7 +229,7 @@ pub fn touch_dir<P: AsRef<Path>>(dir: P) -> XXResult<()> {
     trace!("touch {}", dir.display());
     mkdirp(&dir)?;
     let now = filetime::FileTime::now();
-    // `std::fs::set_times` is newer than our MSRV (1.88), so keep filetime for now.
+    // `std::fs::set_times` is newer than our MSRV (1.89), so keep filetime for now.
     #[allow(deprecated)]
     filetime::set_file_times(&dir, now, now).map_err(|err| XXError::FileError(err, dir.clone()))?;
     Ok(())
@@ -611,7 +611,7 @@ pub fn touch_file<P: AsRef<Path>>(path: P) -> XXResult<()> {
         fs::File::create(path).map_err(|err| XXError::FileError(err, path.to_path_buf()))?;
     }
     let now = filetime::FileTime::now();
-    // `std::fs::set_times` is newer than our MSRV (1.88), so keep filetime for now.
+    // `std::fs::set_times` is newer than our MSRV (1.89), so keep filetime for now.
     #[allow(deprecated)]
     filetime::set_file_times(path, now, now)
         .map_err(|err| XXError::FileError(err, path.to_path_buf()))?;

@@ -122,7 +122,7 @@ Each module follows consistent patterns:
 
 ## MSRV (Minimum Supported Rust Version)
 
-The project targets Rust 1.85+, specified in `Cargo.toml` as `rust-version = "1.85"`.
+The project targets Rust 1.89+, specified in `Cargo.toml` as `rust-version = "1.89"`. CI verifies it with all features enabled.
 
 ## CI/CD
 
