@@ -25,4 +25,5 @@ jobs:
         with:
           install: true
       - name: Verify MSRV
-        run: cargo-msrv verify
+        # all features, so optional dependencies such as zip are checked too
+        run: cargo-msrv verify -- cargo check --all-features
