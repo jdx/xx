@@ -16,6 +16,13 @@
 
 - Pin homedir to 0.3.5 for MSRV compatibility
 - Cargo build
+## [2.7.0](https://github.com/jdx/xx/compare/v2.6.4...v2.7.0) (2026-12-03)
+
+
+### Features
+
+* raise MSRV to 1.89 ([#358](https://github.com/jdx/xx/issues/358)) ([48510bc](https://github.com/jdx/xx/commit/48510bc181ee960d9b7a165a6319ff3c9ffa30dd))
+
 ## [2.6.4](https://github.com/jdx/xx/compare/v2.6.3...v2.6.4) (2026-11-28)
 
 
