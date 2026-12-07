@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+  # Publishes a release that reached GitHub but not crates.io, without a new push.
+  workflow_dispatch:
 
 permissions: {}
 
@@ -26,14 +28,48 @@ jobs:
         with:
           release-type: rust
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+      # release-please reports release_created only on the run that creates the
+      # GitHub release. When `cargo publish` then fails (crates.io answered 500 for
+      # xx 2.7.0), rerunning the job skips the publish and the version never
+      # reaches crates.io. So every run also publishes the latest release if
+      # crates.io doesn't have it yet.
+      - name: Find a release to publish
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_CREATED: ${{ steps.release.outputs.release_created }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          if [ "$RELEASE_CREATED" = "true" ]; then
+            echo "ref=$RELEASE_TAG" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          version=${tag#v}
+          status=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -A "$GITHUB_REPOSITORY release workflow (https://github.com/$GITHUB_REPOSITORY)" \
+            "https://crates.io/api/v1/crates/xx/$version")
+          case "$status" in
+            200) echo "xx $version is already on crates.io" ;;
+            404)
+              echo "::notice::xx $version ($tag) is not on crates.io; publishing it"
+              echo "ref=$tag" >>"$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::crates.io answered HTTP $status for xx $version"
+              exit 1
+              ;;
+          esac
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ steps.publish.outputs.ref }}
           persist-credentials: false
-        if: ${{ steps.release.outputs.release_created }}
+        if: ${{ steps.publish.outputs.ref }}
       - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
         id: crates-io-auth
-        if: ${{ steps.release.outputs.release_created }}
+        if: ${{ steps.publish.outputs.ref }}
       - run: cargo publish
-        if: ${{ steps.release.outputs.release_created }}
+        if: ${{ steps.publish.outputs.ref }}
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.crates-io-auth.outputs.token }}
