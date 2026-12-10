@@ -7,7 +7,7 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     '.github/workflows/msrv.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78'
+        - 'jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92'
         - 'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0'
     '.github/workflows/release-please.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -15,7 +15,7 @@ workflows:
         - 'rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9'
     '.github/workflows/test.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78'
+        - 'jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92'
         - 'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0'
 dependencies:
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
@@ -28,9 +28,9 @@ dependencies:
         commit: 'sha1-45996ed1f6d02564a971a2fa1b5860e934307cf7'
         owner_id: 16785467
         repo_id: 262236530
-    'jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78':
-        ref: 'v5.3.0'
-        commit: 'sha1-924e7c586e33d7d4bae9c14e26c5d22e2beb6e78'
+    'jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92':
+        ref: 'v5.5.0'
+        commit: 'sha1-7e2b3c3d1450331892809a84e22e30e3f52c1e92'
         owner_id: 216188
         repo_id: 738284564
     'rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9':
