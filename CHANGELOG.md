@@ -16,6 +16,13 @@
 
 - Pin homedir to 0.3.5 for MSRV compatibility
 - Cargo build
+## [2.7.1](https://github.com/jdx/xx/compare/v2.7.0...v2.7.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update serde_json to 1.0.157 for RUSTSEC-2026-0649 and -0650 ([#364](https://github.com/jdx/xx/issues/364)) ([329d37f](https://github.com/jdx/xx/commit/329d37f4f33fe885978145a6b68819aba5cf534b))
+
 ## [2.7.0](https://github.com/jdx/xx/compare/v2.6.4...v2.7.0) (2026-12-03)
 
 
