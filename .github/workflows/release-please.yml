@@ -73,3 +73,12 @@ jobs:
         if: ${{ steps.publish.outputs.ref }}
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.crates-io-auth.outputs.token }}
+      # release-please adds only its own `autorelease: pending` label. The action
+      # can't add another one: with `release-type` set, it doesn't read
+      # `extra-label` from release-please-config.json.
+      - name: Label the release PR
+        if: ${{ steps.release.outputs.pr }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ fromJSON(steps.release.outputs.pr || '{}').number }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" -f "labels[]=release" --silent
