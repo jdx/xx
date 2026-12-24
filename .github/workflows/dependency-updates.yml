@@ -15,11 +15,6 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: dependency-updates
-  cancel-in-progress: false
-  queue: max
-
 jobs:
   dependency-updates:
     # The action makes the same checks on a comment edit, and more. Making them
@@ -32,17 +27,18 @@ jobs:
           github.event.sender.type != 'Bot' &&
           contains(github.event.comment.body, '- [x] <!-- mise rebase -->') &&
           !contains(github.event.changes.body.from, '- [x] <!-- mise rebase -->')))
+    # On the job, so that a comment edit skipped above never joins the queue.
+    concurrency:
+      group: dependency-updates
+      cancel-in-progress: false
+      queue: max
+    # The tools that the action runs get this token, never the one below.
     permissions:
       contents: read
       pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # mise withholds the publishing token below from the tools it runs.
-      # gh-actions-lock needs some token, so it finds this read-only one.
-      - run: gh auth login --with-token --insecure-storage <<<"$READ_TOKEN"
-        env:
-          READ_TOKEN: ${{ github.token }}
       - uses: jdx/mise-action/upgrade@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           # Pull requests opened with the workflow's own token start no CI.
