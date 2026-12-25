@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: jdx/mise-action/upgrade@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+      - uses: jdx/mise-action/upgrade@5c94bf2c2e373c9a3dd7f8ff359ff33df991b99a # main
         with:
           # Pull requests opened with the workflow's own token start no CI.
           # Updating actions also needs this token to have workflow access.
