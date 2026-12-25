@@ -5,6 +5,8 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/auto-merge-release.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+    '.github/workflows/dependency-updates.yml':
+        - 'jdx/mise-action@5c94bf2c2e373c9a3dd7f8ff359ff33df991b99a'
     '.github/workflows/msrv.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01'
@@ -23,6 +25,11 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc':
+        ref: 'v3.4.0'
+        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+        owner_id: 44036562
+        repo_id: 642580244
     'googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7':
         ref: 'v5.0.0'
         commit: 'sha1-45996ed1f6d02564a971a2fa1b5860e934307cf7'
@@ -33,6 +40,14 @@ dependencies:
         commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'
         owner_id: 216188
         repo_id: 738284564
+    'jdx/mise-action@5c94bf2c2e373c9a3dd7f8ff359ff33df991b99a':
+        ref: 'main'
+        commit: 'sha1-5c94bf2c2e373c9a3dd7f8ff359ff33df991b99a'
+        owner_id: 216188
+        repo_id: 738284564
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+            - 'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
     'rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9':
         ref: 'v1.0.6'
         commit: 'sha1-3268eb413133e2960fa4ae0e963ca76380c54cd9'

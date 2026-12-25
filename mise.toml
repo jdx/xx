@@ -31,3 +31,7 @@ cargo-msrv = "latest"
 hk = { version = "latest", minimum_release_age = "0s" }
 pkl = "latest"
 arbitre = { version = "latest", minimum_release_age = "0s" }
+gh-actions-lock = "latest"
+
+[upgrade_prs]
+automerge = true
