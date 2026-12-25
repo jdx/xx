@@ -44,3 +44,6 @@ jobs:
           # Pull requests opened with the workflow's own token start no CI.
           # Updating actions also needs this token to have workflow access.
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          # 2026.12.17 reopens update pull requests that were closed, and keeps
+          # stray Cargo.lock changes.
+          min_version: 2026.12.18
