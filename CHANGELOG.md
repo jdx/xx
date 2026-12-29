@@ -16,6 +16,17 @@
 
 - Pin homedir to 0.3.5 for MSRV compatibility
 - Cargo build
+## [3.0.0](https://github.com/jdx/xx/compare/v2.7.1...v3.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* migrate from miette to jdx-err ([#387](https://github.com/jdx/xx/issues/387))
+
+### Code Refactoring
+
+* migrate from miette to jdx-err ([#387](https://github.com/jdx/xx/issues/387)) ([1a54ba8](https://github.com/jdx/xx/commit/1a54ba8a18993970f68709c0dc2f9ed229728b20))
+
 ## [2.7.1](https://github.com/jdx/xx/compare/v2.7.0...v2.7.1) (2026-12-10)
 
 
