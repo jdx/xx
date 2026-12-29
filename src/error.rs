@@ -24,7 +24,7 @@
 
 use std::path::PathBuf;
 
-use miette::Diagnostic;
+use jdx_err::Diagnostic;
 use thiserror::Error;
 
 /// Main error type for the xx library
@@ -34,15 +34,24 @@ pub enum XXError {
     Error(String),
 
     #[error("{0}\nFile: {1}")]
-    #[diagnostic(code(xx::file), url(docsrs))]
+    #[diagnostic(
+        code(xx::file),
+        url("https://docs.rs/xx/latest/xx/error/enum.XXError.html#variant.FileError")
+    )]
     FileError(std::io::Error, PathBuf),
 
     #[error("{0}\nGit: {1}")]
-    #[diagnostic(code(xx::git), url(docsrs))]
+    #[diagnostic(
+        code(xx::git),
+        url("https://docs.rs/xx/latest/xx/error/enum.XXError.html#variant.GitError")
+    )]
     GitError(std::io::Error, PathBuf),
 
     #[error("{0}\n{1}")]
-    #[diagnostic(code(xx::process), url(docsrs))]
+    #[diagnostic(
+        code(xx::process),
+        url("https://docs.rs/xx/latest/xx/error/enum.XXError.html#variant.ProcessError")
+    )]
     ProcessError(std::io::Error, String),
 
     #[cfg(any(
@@ -58,27 +67,42 @@ pub enum XXError {
         feature = "archive_gz"
     ))]
     #[error("{0}\n{1}")]
-    #[diagnostic(code(xx::archive), url(docsrs))]
+    #[diagnostic(
+        code(xx::archive),
+        url("https://docs.rs/xx/latest/xx/error/enum.XXError.html#variant.ArchiveIOError")
+    )]
     ArchiveIOError(std::io::Error, PathBuf),
 
     #[cfg(any(feature = "archive_unzip", feature = "archive_zip"))]
     #[error("{0}\n{1}")]
-    #[diagnostic(code(xx::archive), url(docsrs))]
+    #[diagnostic(
+        code(xx::archive),
+        url("https://docs.rs/xx/latest/xx/error/enum.XXError.html#variant.ArchiveZipError")
+    )]
     ArchiveZipError(zip::result::ZipError, PathBuf),
 
     #[cfg(feature = "glob")]
     #[error("{0}\n{1}")]
-    #[diagnostic(code(xx::glob), url(docsrs))]
+    #[diagnostic(
+        code(xx::glob),
+        url("https://docs.rs/xx/latest/xx/error/enum.XXError.html#variant.GlobwalkError")
+    )]
     GlobwalkError(globwalk::GlobError, PathBuf),
 
     #[cfg(feature = "http")]
     #[error("{0}\n{1}")]
-    #[diagnostic(code(xx::http), url(docsrs))]
+    #[diagnostic(
+        code(xx::http),
+        url("https://docs.rs/xx/latest/xx/error/enum.XXError.html#variant.HTTPError")
+    )]
     HTTPError(reqwest::Error, String),
 
     #[cfg(feature = "fslock")]
     #[error("{0}\n{1}")]
-    #[diagnostic(code(xx::fslock), url(docsrs))]
+    #[diagnostic(
+        code(xx::fslock),
+        url("https://docs.rs/xx/latest/xx/error/enum.XXError.html#variant.FSLockError")
+    )]
     FSLockError(fslock::Error, String),
 }
 

@@ -105,7 +105,7 @@ use std::{
 };
 
 use duct::{Expression, cmd};
-use miette::{Result, miette};
+use jdx_err::{Result, err};
 
 use crate::{XXError, XXResult, file};
 
@@ -234,13 +234,13 @@ impl Git {
                 if res.status.success() {
                     Ok(())
                 } else {
-                    Err(miette!(
+                    Err(err!(
                         "git failed: {cmd:?} {}",
                         String::from_utf8(res.stdout).unwrap()
                     ))
                 }
             }
-            Err(err) => Err(miette!("git failed: {cmd:?} {err:#}")),
+            Err(err) => Err(err!("git failed: {cmd:?} {err:#}")),
         };
         exec(git_cmd!(
             &self.dir,
