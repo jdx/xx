@@ -2892,7 +2892,7 @@ dependencies = [
 
 [[package]]
 name = "xx"
-version = "2.7.1"
+version = "3.0.0"
 dependencies = [
  "blake3",
  "bzip2",
