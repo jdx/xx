@@ -3,8 +3,6 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/auto-merge-release.yml':
-        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     '.github/workflows/dependency-updates.yml':
         - 'jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7'
     '.github/workflows/msrv.yml':
@@ -12,9 +10,8 @@ workflows:
         - 'jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01'
         - 'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0'
     '.github/workflows/release-please.yml':
-        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc'
-        - 'rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9'
+        - 'jdx/communique@f15a0595252d3ef3b58cf1c48d82680421cc0917'
+    '.github/workflows/start-release.yml': []
     '.github/workflows/test.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01'
@@ -30,11 +27,11 @@ dependencies:
         commit: 'sha1-acaece7d8da19e4b5d04e168913c70a76932682e'
         owner_id: 44036562
         repo_id: 642580244
-    'googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc':
-        ref: 'v5.0.4'
-        commit: 'sha1-27f1e904f8f8f51ba798e71484ab92895a74d0dc'
-        owner_id: 16785467
-        repo_id: 262236530
+    'jdx/communique@f15a0595252d3ef3b58cf1c48d82680421cc0917':
+        ref: 'v1.19.0'
+        commit: 'sha1-f15a0595252d3ef3b58cf1c48d82680421cc0917'
+        owner_id: 216188
+        repo_id: 1155542902
     'jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01':
         ref: 'v5.6.2'
         commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'
@@ -48,11 +45,6 @@ dependencies:
         uses:
             - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
             - 'actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e'
-    'rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9':
-        ref: 'v1.0.6'
-        commit: 'sha1-3268eb413133e2960fa4ae0e963ca76380c54cd9'
-        owner_id: 5430905
-        repo_id: 1008931044
     'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0':
         ref: 'v2.9.3'
         commit: 'sha1-d1527c8f67ef9af357290475d4af4b0fab8f12e0'

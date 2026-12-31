@@ -34,10 +34,9 @@ mise run l                  # Alias for lint
 mise run format             # Format code with cargo fmt
 ```
 
-### CI/Release
+### CI
 ```bash
 mise run ci                 # Run lint + test (what CI runs)
-mise run release            # Cut a new release using cargo-release
 mise run clean              # Clean build artifacts
 ```
 
@@ -129,6 +128,16 @@ The project targets Rust 1.89+, specified in `Cargo.toml` as `rust-version = "1.
 GitHub Actions workflows:
 - `test.yml` - Runs `mise run ci` (lint + test)
 - `msrv.yml` - Validates MSRV compliance
+- `start-release.yml` and `release-please.yml` - Release the crate, see below
+
+## Releases
+
+Never tag, publish or bump the version by hand. `start-release.yml` cuts `release/<version>` from the newest commit on `main` that passed CI, daily if a release is due (`communique.toml`) or by hand. It starts `release-please.yml` on `main`, which tests that commit and calls communique's shared workflow. That writes the notes, has the changes reviewed, waits for the maintainer in the environment `release`, publishes, and merges the release back with a merge commit. The name `release-please.yml` is bound to crates.io's trusted publishing; it doesn't use release-please.
+
+- Other pull requests can merge meanwhile. They go into the next release.
+- Never squash or rebase a release pull request, never force-push its branch, and never merge it by hand: the tag has to stay in `main`'s history.
+- The version comes from the conventional commits since the last release: `feat` raises the minor version, `!` the major one, anything else that changes the crate the patch version. Nothing checks that a title fits the API changes, so get it right.
+- If a check of the release fails, fix it on `main`, and once CI has passed there, run `start-release.yml` with `replace`. Without it, a release whose pull request passed is kept as it is. If the version changes by that, close the old release pull request first. If publishing stops halfway, repeat the failed jobs of that run.
 
 ## Code Style
 

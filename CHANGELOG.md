@@ -1,21 +1,5 @@
-## [2.1.2] - 2025-08-18
+# Changelog
 
-### 🚀 Features
-
-- Add ungz method for gzip decompression (#96)
-- Add file and environment utilities from mise (#99)
-- Convert xx, clx, and ensembler to git subtrees
-- Added support for process::cmd to read stdout/stderr by line
-
-### 🐛 Bug Fixes
-
-- Bug with stashing unstaged files (#160)
-- Bug with <clx:flex> tags appearing when they should not (#161)
-
-### ⚙️ Miscellaneous Tasks
-
-- Pin homedir to 0.3.5 for MSRV compatibility
-- Cargo build
 ## [3.0.0](https://github.com/jdx/xx/compare/v2.7.1...v3.0.0) (2026-12-29)
 
 
@@ -168,6 +152,25 @@
 * mark HTTP doctests as no_run to prevent network requests ([#119](https://github.com/jdx/xx/issues/119)) ([424c5a9](https://github.com/jdx/xx/commit/424c5a9c8e03ac6579dc61fac58d246572968c29))
 * remove incorrect patch entry ([3cf78a0](https://github.com/jdx/xx/commit/3cf78a0fa0cb3edfe1d858e812703c7404f21b66))
 * use cargo-msrv command directly instead of cargo subcommand ([#111](https://github.com/jdx/xx/issues/111)) ([5cd9419](https://github.com/jdx/xx/commit/5cd9419e1af618debe9db34d5947d83b1627c502))
+
+## [2.1.2] - 2025-08-18
+
+### 🚀 Features
+
+- Add ungz method for gzip decompression (#96)
+- Add file and environment utilities from mise (#99)
+- Convert xx, clx, and ensembler to git subtrees
+- Added support for process::cmd to read stdout/stderr by line
+
+### 🐛 Bug Fixes
+
+- Bug with stashing unstaged files (#160)
+- Bug with <clx:flex> tags appearing when they should not (#161)
+
+### ⚙️ Miscellaneous Tasks
+
+- Pin homedir to 0.3.5 for MSRV compatibility
+- Cargo build
 
 ## [2.1.1] - 2025-05-15
 
