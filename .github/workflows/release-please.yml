@@ -1,84 +1,93 @@
-name: release-please
+# Tests the commit of a release branch, publishes it once the release site has
+# let it through, and merges it back into main. start-release.yml makes the
+# branch and starts this.
+#
+# This doesn't use release-please. The file keeps its name because crates.io only
+# lets this workflow file publish the crate.
+#
+# If a run stops halfway, repeat its failed jobs: a crate that is out already
+# isn't published twice. To change a release that isn't out, merge the fix into
+# main and run start-release.yml with `replace`. Once the tag exists, a run only
+# tests the branch and merges it back, so a conflict with main can be resolved on
+# the release branch, followed by a new run.
+name: Publish release
 
 on:
-  push:
-    branches:
-      - main
-  # Publishes a release that reached GitHub but not crates.io, without a new push.
   workflow_dispatch:
+    inputs:
+      branch:
+        description: Release branch, such as release/3.1.0
+        required: true
+        type: string
 
 permissions: {}
 
-# Never cancel a running release; a newer run waits for it instead.
+# A run that waits for its confirmation holds this. Reject it there to let a
+# newer one through.
 concurrency:
-  group: ${{ github.workflow }}
+  group: publish-release
   cancel-in-progress: false
+  queue: max
 
 jobs:
-  release-please:
+  # Tells the release site which commit this run publishes. All later jobs use it.
+  plan:
+    if: github.repository == 'jdx/xx' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
-      contents: write
-      pull-requests: write
-      id-token: write # crates.io trusted publishing
-    timeout-minutes: 30
+      contents: read
+      id-token: write # signs in to the release site
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      commit: ${{ steps.release.outputs.commit }}
+      publish: ${{ steps.release.outputs.publish }}
     steps:
-      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5
+      - uses: jdx/communique/release-commit@f15a0595252d3ef3b58cf1c48d82680421cc0917 # v1.19.0
         id: release
         with:
-          release-type: rust
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
-      # release-please reports release_created only on the run that creates the
-      # GitHub release. When `cargo publish` then fails (crates.io answered 500 for
-      # xx 2.7.0), rerunning the job skips the publish and the version never
-      # reaches crates.io. So every run also publishes the latest release if
-      # crates.io doesn't have it yet.
-      - name: Find a release to publish
-        id: publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_CREATED: ${{ steps.release.outputs.release_created }}
-          RELEASE_TAG: ${{ steps.release.outputs.tag_name }}
-        run: |
-          set -euo pipefail
-          if [ "$RELEASE_CREATED" = "true" ]; then
-            echo "ref=$RELEASE_TAG" >>"$GITHUB_OUTPUT"
-            exit 0
-          fi
-          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
-          version=${tag#v}
-          status=$(curl -sS -o /dev/null -w '%{http_code}' \
-            -A "$GITHUB_REPOSITORY release workflow (https://github.com/$GITHUB_REPOSITORY)" \
-            "https://crates.io/api/v1/crates/xx/$version")
-          case "$status" in
-            200) echo "xx $version is already on crates.io" ;;
-            404)
-              echo "::notice::xx $version ($tag) is not on crates.io; publishing it"
-              echo "ref=$tag" >>"$GITHUB_OUTPUT"
-              ;;
-            *)
-              echo "::error::crates.io answered HTTP $status for xx $version"
-              exit 1
-              ;;
-          esac
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: ${{ steps.publish.outputs.ref }}
-          persist-credentials: false
-        if: ${{ steps.publish.outputs.ref }}
-      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
-        id: crates-io-auth
-        if: ${{ steps.publish.outputs.ref }}
-      - run: cargo publish
-        if: ${{ steps.publish.outputs.ref }}
-        env:
-          CARGO_REGISTRY_TOKEN: ${{ steps.crates-io-auth.outputs.token }}
-      # release-please adds only its own `autorelease: pending` label. The action
-      # can't add another one: with `release-type` set, it doesn't read
-      # `extra-label` from release-please-config.json.
-      - name: Label the release PR
-        if: ${{ steps.release.outputs.pr }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ fromJSON(steps.release.outputs.pr || '{}').number }}
-        run: gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" -f "labels[]=release" --silent
+          branch: ${{ inputs.branch }}
+          site: https://releases.jdx.dev
+
+  test:
+    needs: plan
+    permissions:
+      contents: read
+    uses: $/.github/workflows/test.yml
+    with:
+      ref: ${{ needs.plan.outputs.commit }}
+
+  msrv:
+    needs: plan
+    permissions:
+      contents: read
+    uses: $/.github/workflows/msrv.yml
+    with:
+      ref: ${{ needs.plan.outputs.commit }}
+
+  # Compiles the crate, writes the notes, has the changes reviewed for obvious
+  # malware, waits in the environment `release` until the maintainer confirms this
+  # commit, publishes it, and merges it back.
+  #
+  # The site only accepts reports if every workflow of another repository is
+  # called by its full commit.
+  release:
+    needs: [plan, test, msrv]
+    permissions:
+      contents: read
+      id-token: write # signs in to crates.io, Claude and the release site
+      issues: read
+      pull-requests: read
+    uses: jdx/communique/.github/workflows/shared-crates.yml@f15a0595252d3ef3b58cf1c48d82680421cc0917 # v1.19.0
+    with:
+      branch: ${{ inputs.branch }}
+      commit: ${{ needs.plan.outputs.commit }}
+      tag: ${{ needs.plan.outputs.tag }}
+      publish: ${{ needs.plan.outputs.publish == 'true' }}
+      site: https://releases.jdx.dev
+      # Dollars.
+      max-cost: "5"
+      anthropic-federation-rule-id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      anthropic-organization-id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+    secrets:
+      token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
