@@ -1,3 +1,5 @@
+min_version = "2026.12.22"
+
 tasks.build = "cargo build --all --all-features"
 tasks.build-release = "cargo build --all --all-features --release"
 tasks.format = "cargo fmt --all"
@@ -34,4 +36,4 @@ arbitre = { version = "latest", minimum_release_age = "0s" }
 gh-actions-lock = "latest"
 
 [upgrade_prs]
-automerge = true
+extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
