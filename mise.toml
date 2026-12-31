@@ -1,4 +1,4 @@
-min_version = "2026.12.22"
+min_version = "2026.12.23"
 
 tasks.build = "cargo build --all --all-features"
 tasks.build-release = "cargo build --all --all-features --release"
@@ -37,3 +37,6 @@ gh-actions-lock = "latest"
 
 [upgrade_prs]
 extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
+# Other days bring only security fixes, and the groups that the shared rules
+# run daily.
+schedule = "thursday"
