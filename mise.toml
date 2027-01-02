@@ -1,4 +1,4 @@
-min_version = "2026.12.23"
+min_version = "2027.1.0"
 
 tasks.build = "cargo build --all --all-features"
 tasks.build-release = "cargo build --all --all-features --release"
@@ -33,6 +33,10 @@ hk = { version = "latest", minimum_release_age = "0s" }
 pkl = "latest"
 arbitre = { version = "latest", minimum_release_age = "0s" }
 gh-actions-lock = "latest"
+
+# Local updates cover both lockfiles. Scheduled pull requests use the groups below.
+[deps]
+upgrade_providers = ["cargo", "github-actions"]
 
 [upgrade_prs]
 extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
