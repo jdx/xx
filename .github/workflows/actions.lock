@@ -7,14 +7,14 @@ workflows:
         - 'jdx/mise-action@v5.9.0'
     '.github/workflows/msrv.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v5.6.2'
+        - 'jdx/mise-action@v5.7.1'
         - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/release-please.yml':
         - 'jdx/communique@v1.19.0'
     '.github/workflows/start-release.yml': []
     '.github/workflows/test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/mise-action@v5.6.2'
+        - 'jdx/mise-action@v5.7.1'
         - 'swatinem/rust-cache@v2.9.3'
 dependencies:
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
@@ -37,9 +37,9 @@ dependencies:
         commit: 'sha1-f15a0595252d3ef3b58cf1c48d82680421cc0917'
         owner_id: 216188
         repo_id: 1155542902
-    'jdx/mise-action@v5.6.2':
-        ref: 'v5.6.2'
-        commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'
+    'jdx/mise-action@v5.7.1':
+        ref: 'v5.7.1'
+        commit: 'sha1-a5ec3d509d64a7ab52a24d42140b1d69468bb72d'
         owner_id: 216188
         repo_id: 738284564
     'jdx/mise-action@v5.9.0':
