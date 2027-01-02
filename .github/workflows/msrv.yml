@@ -30,7 +30,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2.9.3
       - uses: jdx/mise-action@v5.7.1
         with:
-          min_version: 2027.1.0
+          min_version: 2027.1.1
           install: true
       - name: Verify MSRV
         # all features, so optional dependencies such as zip are checked too
