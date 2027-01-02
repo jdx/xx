@@ -24,14 +24,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: Swatinem/rust-cache@v2.9.3
+      - uses: jdx/mise-action@v5.6.2
         with:
-          min_version: 2026.12.23
+          min_version: 2027.1.0
           install: true
       # the online checks need a token; only the lint step gets it, not the
       # tests and wasm checks (the tasks `mise r ci` runs)

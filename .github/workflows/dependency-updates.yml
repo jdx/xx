@@ -43,12 +43,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: jdx/mise-action/upgrade@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+      - uses: jdx/mise-action/upgrade@v5.9.0
         with:
           # Pull requests opened with the workflow's own token start no CI.
           # Updating actions also needs this token to have workflow access.
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           # Started by hand, it runs every group, whatever day it is.
           groups: ${{ github.event_name == 'workflow_dispatch' && '*' || '' }}
-          # The same as in mise.toml.
-          min_version: 2026.12.23
+          # Keep action tags when refreshing actions.lock.
+          min_version: 2027.1.0
