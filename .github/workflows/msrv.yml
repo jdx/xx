@@ -28,7 +28,7 @@ jobs:
           ref: ${{ inputs.ref }}
           persist-credentials: false
       - uses: Swatinem/rust-cache@v2.9.3
-      - uses: jdx/mise-action@v5.6.2
+      - uses: jdx/mise-action@v5.7.1
         with:
           min_version: 2027.1.0
           install: true
