@@ -31,7 +31,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2.9.3
       - uses: jdx/mise-action@v5.7.1
         with:
-          min_version: 2027.1.0
+          min_version: 2027.1.1
           install: true
       # the online checks need a token; only the lint step gets it, not the
       # tests and wasm checks (the tasks `mise r ci` runs)

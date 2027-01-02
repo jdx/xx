@@ -51,4 +51,4 @@ jobs:
           # Started by hand, it runs every group, whatever day it is.
           groups: ${{ github.event_name == 'workflow_dispatch' && '*' || '' }}
           # Keep action tags when refreshing actions.lock.
-          min_version: 2027.1.0
+          min_version: 2027.1.1

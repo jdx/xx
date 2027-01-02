@@ -1,4 +1,4 @@
-min_version = "2027.1.0"
+min_version = "2027.1.1"
 
 tasks.build = "cargo build --all --all-features"
 tasks.build-release = "cargo build --all --all-features --release"
